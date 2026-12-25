@@ -1,0 +1,114 @@
+/* The route: one line whose character changes with the ground under it. A road,
+   steps on sand, or water. It takes the colour of the text around it. */
+.line {
+  position: relative;
+  display: block;
+  height: 24px;
+}
+
+.line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+}
+
+.line-road::before {
+  inset: 10.5px 0;
+  border-radius: 2px;
+}
+
+.line-steps::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='24'%3E%3Cpath d='M6 12h9' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 21px 24px round no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='24'%3E%3Cpath d='M6 12h9' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 21px 24px round no-repeat;
+}
+
+.line-water::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24'%3E%3Cpath d='M-13 12q13 -14 26 0t26 0t26 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 24px round no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24'%3E%3Cpath d='M-13 12q13 -14 26 0t26 0t26 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 24px round no-repeat;
+}
+
+/* The dot is a full-width runner with the mark at its start, so moving it by
+   its own width takes it from one end of the line to the other. */
+.dot {
+  position: absolute;
+  inset: 0;
+  transform: translateX(50%);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  background: var(--dot, #fff);
+}
+
+@keyframes ride {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ride-on {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- where it passes a project ---- */
+.course {
+  grid-area: course;
+  align-self: end;
+  padding-bottom: 34px;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.course-line {
+  display: grid;
+  grid-template-columns: 26fr 42fr 32fr;
+  gap: 12px;
+}
+
+.course.is-live .dot {
+  animation: arrive 1.3s 0.15s var(--ease) backwards;
+}
+
+.course-names {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: var(--pad);
+  font-weight: 620;
+}
+
+.course-names a {
+  padding-block: 10px;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+
+.course-next {
+  margin-left: auto;
+}
+
+@media (hover: hover) {
+  .course-names a:hover {
+    text-decoration-color: currentColor;
+  }
+}

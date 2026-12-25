@@ -1,383 +1,221 @@
-/* ── Index ───────────────────────────────────────────────────────
-   A numbered list of project names. Each name opens its write-up below it.
-   With a mouse, hovering a name floats its video beside the cursor; on touch
-   screens the row in the middle of the screen lights up and its video slides
-   open instead. */
-.work-index {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.work-row {
-  border-top: 1px solid var(--line);
-  transition: opacity 0.35s var(--ease-out);
-}
-
-.work-row-head {
-  margin: 0;
-  font: inherit;
-}
-
-.work-row-head button {
+.work-intro {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) auto 2rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px clamp(32px, 6vw, 110px);
+  align-items: end;
+  padding-block: var(--gap) clamp(44px, 7vh, 80px);
+}
+
+.work-intro h2 {
+  max-width: 15em;
+}
+
+.work-intro p {
+  max-width: 28rem;
+  text-wrap: balance;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+}
+
+/* ---- one project: its place, and the words beside it ---- */
+.project {
+  --pad: clamp(28px, 4.4vw, 84px);
+  --tall: clamp(620px, 100vh - var(--nav-h), 1040px);
+  display: grid;
+  grid-template: "stage words" 1fr "stage course" auto / minmax(0, 3fr) minmax(0, 2fr);
+  min-height: var(--tall);
+  background: var(--panel);
+  color: var(--text);
+  --focus: var(--text);
+}
+
+@supports (height: 100svh) {
+  .project {
+    --tall: clamp(620px, 100svh - var(--nav-h), 1040px);
+  }
+}
+
+.project-gda,
+.project-messenger {
+  grid-template: "words stage" 1fr "course stage" auto / minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.project-b130 {
+  --panel: #22c55e;
+  --text: #07170d;
+  --btn: #07170d;
+  --btn-hover: #1d3a28;
+}
+
+.project-gda {
+  --panel: #3c3528;
+  --text: #fdfbf7;
+  --btn: #fdfbf7;
+  --btn-text: #1d1a12;
+  --btn-hover: #e8d9b4;
+  --dot: #e0ac3c;
+}
+
+.project-mbd {
+  --panel: #e7a236;
+  --text: #3d0c2a;
+  --btn: #5b1440;
+  --btn-hover: #7a2459;
+}
+
+.project-messenger {
+  --panel: linear-gradient(120deg, #fbcfe2, #d6dcff 48%, #a8ece4);
+  --text: #141014;
+  --btn: #141014;
+  --btn-hover: #3b343d;
+}
+
+.project-words {
+  grid-area: words;
+  padding: clamp(44px, 8vh, 92px) var(--pad) 40px;
+}
+
+.project h3 {
+  font-size: clamp(2.375rem, 1.5rem + 2.55vw, 4.125rem);
+  font-weight: 560;
+  font-stretch: 112%;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hoppin-name {
+  display: flex;
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: clamp(18px, 2.4vw, 28px) 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
+  gap: 0.24em;
+}
+
+.hoppin-name svg {
+  width: 0.95em;
+  flex: none;
+  fill: currentColor;
+}
+
+.project-headline {
+  margin-top: 1.4rem;
+  font-size: clamp(1.3125rem, 1.1rem + 0.72vw, 1.75rem);
+  font-weight: 620;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.project-line {
+  max-width: 34em;
+  margin-top: 0.8rem;
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+}
+
+.project-out {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 1.5rem;
+  font-weight: 620;
+}
+
+.notes {
+  margin-top: 0.7rem;
+  max-width: 38rem;
+}
+
+.notes summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 620;
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
   cursor: pointer;
+  list-style: none;
 }
 
-.work-row-num {
-  font: 400 0.8rem var(--mono);
-  color: var(--muted);
+.notes summary::-webkit-details-marker {
+  display: none;
 }
 
-.work-row-title {
-  font: 700 clamp(2.2rem, 5.4vw, 4.4rem) / 1.02 var(--display);
-  letter-spacing: -0.03em;
-  transition:
-    color 0.3s var(--ease-out),
-    translate 0.45s var(--ease-out);
-}
-
-.work-row-tag {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  font: 500 0.74rem var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.badge {
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--sea);
-  color: var(--foam);
-  letter-spacing: 0.04em;
-}
-
-/* A plus drawn from two bars; the upright one folds away into a minus. */
-.work-row-icon {
-  position: relative;
-  justify-self: end;
-  width: 16px;
-  height: 16px;
-}
-
-.work-row-icon::before,
-.work-row-icon::after {
+.notes summary::after {
   content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  margin-top: -1px;
-  border-radius: 2px;
-  background: currentColor;
-  transition: rotate 0.35s var(--ease-out);
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.25s var(--ease);
 }
 
-.work-row-icon::after {
-  rotate: 90deg;
+.notes[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 
-.work-row.is-open .work-row-icon::after {
-  rotate: 0deg;
-}
-
-.work-row.is-open .work-row-title {
-  color: var(--sea);
-}
-
-/* Collapsing regions: a one-row grid animates from 0fr to 1fr, so the height
-   eases open without measuring anything. */
-.work-row-reveal,
-.work-row-fold {
+.notes-body {
   display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--ease-out);
+  gap: 0.9rem;
+  padding-top: 0.8rem;
 }
 
-.work-row-body,
-.work-row-fold > * {
-  min-height: 0;
+.notes-tag {
+  font-weight: 620;
+}
+
+.notes-body ul {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+/* The place keeps its size when the words beside it unfold, and stays in view
+   while they are read. */
+.project-stage {
+  grid-area: stage;
+}
+
+.project-place {
+  position: sticky;
+  top: var(--nav-h);
+  height: var(--tall);
   overflow: hidden;
 }
 
-.work-row.is-open .work-row-reveal,
-.work-row.is-open .work-row-fold {
-  grid-template-rows: 1fr;
-}
-
-.work-row-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
-  padding-left: calc(3.5rem + 16px);
-}
-
-.work-row-media {
-  order: 2;
-  aspect-ratio: 1280 / 806;
-  margin-bottom: clamp(24px, 3vw, 40px);
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--sand-deep);
-  box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.5);
-}
-
-.work-row-media img,
-.work-row-media video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Phone screen recordings: the whole screen, upright, on a dark stage. */
-.work-row-media.is-portrait {
-  position: relative;
-  background: var(--sea-deep);
-}
-
-.work-row-media.is-portrait img,
-.work-row-media.is-portrait video {
-  position: absolute;
-  top: 6%;
-  left: 50%;
-  width: auto;
-  height: 88%;
-  aspect-ratio: 480 / 1044;
-  translate: -50% 0;
-  border-radius: clamp(10px, 1.6vw, 20px);
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
-}
-
-.work-row-details {
-  display: grid;
-  gap: 18px;
-  justify-items: start;
-}
-
-/* Spacing under the write-up is a margin, not padding: the fold clips
-   margins away when closed, but padding would leave a line of text showing. */
-.work-row-details > :last-child {
-  margin-bottom: clamp(24px, 3vw, 40px);
-}
-
-.work-row-summary {
-  color: var(--muted);
-  max-width: 48ch;
-}
-
-.work-row-built {
-  display: grid;
-  gap: 10px;
-}
-
-.work-row-points {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-  font-size: 0.98rem;
-}
-
-.work-row-points li {
-  position: relative;
-  padding-left: 22px;
-}
-
-.work-row-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.8em;
-  width: 12px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--sea);
-}
-
-.work-row-stack {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.work-row-stack li {
-  padding: 4px 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font: 400 0.72rem var(--mono);
-  color: var(--muted);
-}
-
-/* ── With a mouse ──────────────────────────────────────────────── */
-
-/* Hovering one name fades the rest back. */
-.work-index.is-hover:hover .work-row:not(:hover):not(.is-open) {
-  opacity: 0.35;
-}
-
-.work-index.is-hover .work-row:hover .work-row-title {
-  color: var(--sea);
-  translate: 14px 0;
-}
-
-.work-row-head button:focus-visible {
-  outline: 2px solid var(--sea);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-/* Positioned by Work.jsx at the cursor; never catches the pointer. */
-.work-preview {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 20;
-  width: clamp(280px, 30vw, 440px);
-  aspect-ratio: 1280 / 806;
-  pointer-events: none;
-  visibility: hidden;
-}
-
-.work-preview-layer {
+.photo {
   position: absolute;
   inset: 0;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--sand-deep);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-out);
-}
-
-.work-preview-layer.is-shown {
-  opacity: 1;
-}
-
-.work-preview-layer img,
-.work-preview-layer video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.work-preview-cta {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--sea);
-  color: var(--foam);
-  font: 500 0.72rem var(--mono);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* ── Touch screens ─────────────────────────────────────────────── */
-
-/* Rows wait faded until they reach the middle of the screen. */
-.work-index.is-touch .work-row:not(.is-active):not(.is-open) {
-  opacity: 0.45;
-}
-
-.work-index.is-touch .work-row.is-active .work-row-title {
-  color: var(--sea);
-}
-
-/* Once scrolled to, a row keeps its video open; the write-up still waits for
-   a tap. */
-.work-index.is-touch .work-row.is-revealed .work-row-reveal {
-  grid-template-rows: 1fr;
-}
-
-/* Narrow screens: one column, the tag tucked under the name, video first. */
 @media (max-width: 899px) {
-  .work-row-head button {
-    grid-template-columns: 1.75rem minmax(0, 1fr) 1.5rem;
-    grid-template-areas:
-      "num title icon"
-      ". tag .";
-    column-gap: 12px;
-    row-gap: 6px;
-    align-items: baseline;
-    padding: 18px 0;
-  }
-
-  .work-row-num {
-    grid-area: num;
-  }
-
-  .work-row-title {
-    grid-area: title;
-    font-size: clamp(1.8rem, 8vw, 2.4rem);
-  }
-
-  .work-row-tag {
-    grid-area: tag;
-    justify-content: flex-start;
-    font-size: 0.68rem;
-  }
-
-  .work-row-icon {
-    grid-area: icon;
-    align-self: center;
-  }
-
-  .work-row-body {
+  .work-intro {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding-left: calc(1.75rem + 12px);
   }
 
-  .work-row-media {
-    order: 0;
-    margin-bottom: 18px;
-    border-radius: 12px;
+  .project,
+  .project-gda,
+  .project-messenger {
+    --pad: var(--gutter);
+    grid-template: "words" auto "stage" auto "course" auto / minmax(0, 1fr);
+    min-height: 0;
   }
 
-  .work-row-media.is-portrait {
-    aspect-ratio: 4 / 5;
+  .project-words {
+    padding-block: 52px 34px;
   }
 
-  .work-row-points {
-    font-size: 0.95rem;
+  .project-place {
+    position: relative;
+    top: 0;
+    height: auto;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .work-row,
-  .work-row-title,
-  .work-row-reveal,
-  .work-row-fold,
-  .work-row-icon::before,
-  .work-row-icon::after {
-    transition: none;
+  .course {
+    padding-top: 26px;
   }
 }

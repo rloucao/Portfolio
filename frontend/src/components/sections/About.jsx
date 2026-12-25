@@ -1,98 +1,87 @@
-import { useRef } from "react";
 import PropTypes from "prop-types";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { useGSAP } from "@gsap/react";
-import { FaStrava } from "react-icons/fa";
 import { useLanguage } from "../../i18n/useLanguage";
 import { LINKS } from "../../content/projects";
+import photo from "../../assets/places/rodrigo-900.webp";
+import photoSmall from "../../assets/places/rodrigo-600.webp";
+import "../../styles/route.css";
 import "../../styles/about.css";
 
-gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
+const Period = ({ items, title }) => (
+  <div>
+    <h3>{title}</h3>
+    <ul className="record">
+      {items.map(({ role, degree, org, period, text }) => (
+        <li key={(role ?? degree) + org}>
+          <h4>{role ?? degree}</h4>
+          <p>
+            {org}, <span className="record-period">{period}</span>
+          </p>
+          {text && <p className="record-text">{text}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
-/**
- * Words light up one by one as the paragraph scrolls through the viewport.
- * Rendered with key={lang} by the parent: SplitText rewrites this node's
- * children, so React must never try to patch them in place — a language
- * change mounts a fresh paragraph instead.
- */
-const ScrubText = ({ text }) => {
-  const ref = useRef(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const split = SplitText.create(ref.current, { type: "words", tag: "span" });
-        gsap.fromTo(
-          split.words,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            ease: "none",
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: ref.current,
-              start: "top 80%",
-              end: "bottom 60%",
-              scrub: true,
-            },
-          },
-        );
-        return () => split.revert();
-      });
-      return () => mm.revert();
-    },
-    { scope: ref },
-  );
-
-  return (
-    <p ref={ref} className="scrub">
-      {text}
-    </p>
-  );
-};
-
-ScrubText.propTypes = {
-  text: PropTypes.string.isRequired,
-};
+Period.propTypes = { items: PropTypes.array.isRequired, title: PropTypes.string.isRequired };
 
 const About = () => {
-  const { lang, t } = useLanguage();
-  const { about } = t;
+  const { t } = useLanguage();
+  const { about, experience, hero } = t;
 
   return (
-    <section id="about" className="section about">
-      <div className="container">
-        <p className="eyebrow">{about.eyebrow}</p>
-        <ScrubText key={lang} text={about.scrub} />
-        <div className="about-grid">
-          <div className="about-body">
-            {about.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            <a
-              className="link-arrow strava"
-              href={LINKS.strava}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaStrava aria-hidden="true" /> {about.strava}
+    <section id="about" className="about">
+      <div className="wrap about-top">
+        <div className="about-words">
+          <h2>{about.title}</h2>
+          <p className="lede">{about.lead}</p>
+          {about.body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p>
+            <a className="link" href={LINKS.strava} target="_blank" rel="noopener noreferrer">
+              {about.strava}
             </a>
-          </div>
-          <div className="about-skills">
-            <h3 className="label">{about.skillsTitle}</h3>
-            <dl>
-              {about.skills.map(({ group, items }) => (
-                <div key={group}>
-                  <dt>{group}</dt>
-                  <dd>{items.join(" · ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          </p>
         </div>
+        <img
+          className="about-photo"
+          src={photo}
+          srcSet={`${photoSmall} 600w, ${photo} 900w`}
+          sizes="(max-width: 899px) 100vw, 40vw"
+          alt={hero.photoAlt}
+          width="900"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      {/* The three disciplines, on the one line they share. */}
+      <div className="wrap tools">
+        <h3>{about.skillsTitle}</h3>
+        <ul>
+          {about.skills.map(({ line, as, groups }) => (
+            <li key={line} className={`tools-${line}`}>
+              <span className={`line line-${line}`} aria-hidden="true" />
+              <p>{as}</p>
+              <dl>
+                {groups.map(({ group, items }) => (
+                  <div key={group}>
+                    <dt>{group}</dt>
+                    <dd>{items.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="wrap path-so-far">
+        <h2>{experience.title}</h2>
+        <Period title={experience.workLabel} items={experience.jobs} />
+        <Period title={experience.eduLabel} items={experience.education} />
       </div>
     </section>
   );

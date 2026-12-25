@@ -1,45 +1,47 @@
 const pt = {
   meta: {
-    title: "Rodrigo Loução — Programador Full-stack",
+    title: "Rodrigo Loução: Programador Full-stack",
     description:
-      "Programador full-stack em Lisboa. Desenvolvo aplicações web, aplicações móveis e infraestrutura cloud. Disponível para projetos freelance.",
+      "Programador full-stack em Lisboa. Desenvolvo sites, sistemas de reservas, aplicações móveis e a infraestrutura por trás de tudo. Disponível para projetos freelance e, a partir de setembro de 2027, para trabalhar no estrangeiro.",
   },
   langSwitch: "Mudar de língua",
   status: "Disponível para freelance",
+  skip: "Saltar para o trabalho",
   nav: {
+    label: "Principal",
     work: "Trabalho",
     about: "Sobre",
-    process: "Processo",
+    process: "Como corre",
     contact: "Contacto",
     cta: "Falar comigo",
-    available: "Disponível",
-    city: "Lisboa",
     menu: "Menu",
     close: "Fechar",
     language: "Língua",
   },
+  motion: { pause: "Parar movimento", play: "Retomar movimento" },
   hero: {
-    eyebrow: "Programador full-stack · Lisboa",
-    title: "Desenvolvo para a web, para mobile e para a infraestrutura por trás de tudo.",
-    lede: "Já pus em produção sistemas de reservas, plataformas de encomendas e sites multilingues para negócios reais, e estou a terminar o mestrado na NOVA FCT, focado em cloud computing e sistemas confiáveis.",
+    title: "Faço sites e sistemas de reservas para lugares como este.",
+    lede: "Sou o Rodrigo, programador full-stack em Lisboa. Faço o site, a app e tudo o que os mantém a funcionar.",
     primary: "Falar comigo",
-    secondary: "Ver trabalho",
+    secondary: "Ver o trabalho",
     photoAlt: "Retrato de Rodrigo Loução",
-    photoOpen: "Ver foto",
-    photoClose: "Fechar foto",
+    choose: "Escolher o projeto que aparece na fotografia",
+    open: "Ver como funciona",
+    landed: { b130: "Na agenda da barbearia", gda: "A equipa já o recebeu" },
   },
   work: {
-    eyebrow: "Trabalho selecionado",
-    title: "Projetos que construí, do primeiro esboço até à produção.",
+    title: "Quatro projetos que construí, do primeiro esboço até à produção.",
+    lede: "Sistemas de reservas, plataformas de encomendas e sites multilingues que já pus em produção para negócios reais, e uma app minha. Funcionam todos aqui: experimente.",
+    course: { before: "Projeto anterior", after: "Projeto seguinte" },
     built: "O que construí",
     stack: "Tecnologias",
-    visit: "Ver site",
+    visit: "Visitar",
     testing: "Em testes",
-    view: "Ver",
     projects: {
       messenger: {
-        title: "hoppin",
-        tag: "Mobile App · Sistemas distribuídos",
+        tag: "App móvel · Sistemas distribuídos",
+        headline: "Sem internet. A\u00a0mensagem chega na mesma.",
+        line: "Não há rede, por isso a sua mensagem salta de telemóvel em telemóvel, selada. Quem a transporta não a consegue ler.",
         summary:
           "Um mensageiro para iOS com encriptação ponta a ponta que continua a funcionar quando a internet falha. As mensagens vão de telemóvel para telemóvel por Wi-Fi, saltam entre telemóveis próximos por Bluetooth e, em último caso, passam por um relay que só guarda envelopes selados que não consegue ler. Construído a partir do protocolo: app, servidor e site.",
         points: [
@@ -54,8 +56,10 @@ const pt = {
       },
       mbd: {
         tag: "Site · Hotelaria",
+        headline: "Um lugar, quatro línguas.",
+        line: "Um restaurante, um hotel de 14 quartos e casas para alugar, no Rogil, em Aljezur. Escolha uma língua e a página muda com ela.",
         summary:
-          "Um site editorial para um restaurante, um hotel de 14 quartos e casas de aluguer na costa alentejana. É o único ponto de contacto digital do negócio.",
+          "Um site editorial para um restaurante, um hotel de 14 quartos e casas de aluguer no Rogil, em Aljezur. É o único ponto de contacto digital do negócio.",
         points: [
           "Animações guiadas pelo scroll com GSAP e Lenis",
           "Conteúdo em quatro línguas: português, inglês, alemão e italiano",
@@ -65,6 +69,8 @@ const pt = {
       },
       gda: {
         tag: "App web · Restauração",
+        headline: "Pede-se da espreguiçadeira. A equipa recebe logo.",
+        line: "Neste restaurante de praia, cada chapéu tem um código QR. É só apontar o telemóvel e escolher da ementa: o pedido chega à equipa sem ninguém sair do sol.",
         summary: "Um site e sistema de gestão para um restaurante de praia.",
         points: [
           "Site público com o menu e reservas de mesa",
@@ -74,6 +80,8 @@ const pt = {
       },
       b130: {
         tag: "App web · Marcações",
+        headline: "Escolhe-se a hora. Já está na agenda.",
+        line: "Os clientes marcam o corte em poucos toques e a barbearia vê a marcação entrar na agenda em tempo real. Ninguém tem de atender o telefone.",
         summary: "Um sistema de marcações e gestão para uma barbearia.",
         points: [
           "Marcações online rápidas",
@@ -84,8 +92,69 @@ const pt = {
       },
     },
   },
+  // Palavras dentro das cenas. Seguem os ecrãs dos próprios produtos.
+  scenes: {
+    messenger: {
+      noSignal: "Sem internet",
+      you: "O seu telemóvel",
+      from: "De si",
+      nearby: "Alguém por perto",
+      friend: "Um amigo",
+      sealed: "Mensagem selada",
+      cantRead: "Não se lê aqui",
+      greeting: "Onde estás?",
+      message: "Depois da segunda boia",
+      reply: "Já vou a caminho",
+      delivered: "Entregue",
+      label: "A sua mensagem",
+      send: "Enviar",
+      status: {
+        sending: "A sua mensagem está a saltar por um telemóvel próximo.",
+        done: "Entregue, sem internet.",
+      },
+    },
+    b130: {
+      pick: "Escolha o horário",
+      service: "Corte Normal",
+      book: "Marcar",
+      booked: "Marcação confirmada!",
+      again: "Marcar outra hora",
+      today: "Agenda de hoje",
+      live: "Em direto",
+      yours: "O seu corte",
+      taken: "ocupado",
+      services: { both: "Corte + Barba", beard: "Barba", child: "Corte Criança" },
+      status: "Marcado para as {time}. Já está na agenda.",
+      photoAlt: "Interior da Barbearia 130, com o néon verde",
+    },
+    gda: {
+      sunbed: "Espreguiçadeira",
+      items: [
+        { id: "prawns", name: "Crocante de Camarão", price: 5 },
+        { id: "chourico", name: "Chouriço Assado na Brasa", price: 11 },
+      ],
+      add: "Juntar um",
+      remove: "Tirar um",
+      total: "Total",
+      confirm: "Confirmar Pedido",
+      placed: "Pedido Efetuado!",
+      again: "Pedir outra vez",
+      orders: "Pedidos em Curso",
+      waiting: "Sem pedidos em curso",
+      now: "Agora mesmo",
+      complete: "Marcar como concluído",
+      completed: "Concluído",
+      status: "O pedido da espreguiçadeira 12 chegou à equipa.",
+      statusDone: "A equipa marcou o pedido como concluído.",
+      photoAlt: "Pôr do sol atrás de um barco de pesca na praia, com gaivotas no céu",
+    },
+    mbd: {
+      lights: "Escolher a língua",
+      photoAlt: "O jardim do museu ao anoitecer, com luzes sobre um telheiro de madeira",
+      tableAlt: "Uma mesa comprida posta para o almoço, debaixo do telheiro de madeira do museu",
+    },
+  },
   experience: {
-    eyebrow: "Percurso",
     title: "Onde estudei e trabalhei.",
     workLabel: "Experiência",
     eduLabel: "Formação",
@@ -93,13 +162,13 @@ const pt = {
       {
         role: "Programador Full-stack Freelancer",
         org: "Trabalho independente",
-        period: "2026 — presente",
+        period: "2026 – presente",
         text: "Desenho e desenvolvo aplicações web full-stack para empresas, com Next.js, Tailwind CSS, Supabase e Stripe.",
       },
       {
         role: "Programador Full-stack",
         org: "Innova Junior Consulting",
-        period: "2024 — 2025",
+        period: "2024 – 2025",
         text: "Desenvolvi aplicações web numa equipa de quatro programadores, com Java, Spring Boot e React.",
       },
     ],
@@ -107,34 +176,44 @@ const pt = {
       {
         degree: "Mestrado em Engenharia Informática",
         org: "NOVA FCT · Cloud computing e sistemas confiáveis",
-        period: "2025 — set. 2027",
+        period: "2025 – set. 2027",
       },
       {
         degree: "Licenciatura em Engenharia Informática",
         org: "NOVA FCT",
-        period: "2021 — 2025",
+        period: "2021 – 2025",
       },
     ],
   },
   about: {
-    eyebrow: "Sobre mim",
-    scrub:
+    title: "Três disciplinas, um só percurso.",
+    lead:
       "Treino para triatlos Ironman. A mentalidade que nos leva ao fim de um treino longo é a mesma que resolve um problema difícil: paciência, consistência e não parar antes de estar feito.",
     body: [
-      "Não comecei com um plano, comecei com curiosidade. Quando entrei na faculdade nunca tinha escrito uma linha de código, Só queria perceber como as coisas funcionavam. Essa curiosidade tornou-se um hábito, e o hábito tornou-se um ofício.",
+      "Não comecei com um plano, comecei com curiosidade. Quando entrei na faculdade nunca tinha escrito uma linha de código, só queria perceber como as coisas funcionavam. Essa curiosidade tornou-se um hábito, e o hábito tornou-se um ofício.",
       "Desde então construí sites e sistemas de gestão para negócios locais e uma aplicação de mensagens peer-to-peer, e aprofundei sistemas distribuídos e edge computing. Longe do ecrã, faço trilhos de BTT.",
+      "Estou a terminar o mestrado na NOVA FCT, focado em cloud computing e sistemas confiáveis.",
     ],
     skillsTitle: "Ferramentas",
+    // `line` escolhe como o percurso é desenhado ao lado de cada grupo.
     skills: [
-      { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Swift"] },
-      { group: "Backend", items: ["Node.js", "Java · Spring Boot", "PostgreSQL", "Prisma", "Supabase", "MongoDB", "Java", "Kotlin"] },
-      { group: "Mobile", items: ["Flutter", "Dart", "Firebase", "Swift"] },
-      { group: "Infraestrutura", items: ["Docker", "Kubernetes", "Git"] },
+      { line: "water", as: "A natação: o que está por baixo", groups: [
+        { group: "Infraestrutura", items: ["Docker", "Kubernetes", "Git"] },
+      ] },
+      { line: "road", as: "A bicicleta: a parte longa", groups: [
+        { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "GSAP"] },
+        { group: "Backend", items: ["Node.js", "Java · Spring Boot", "Kotlin", "PostgreSQL", "Prisma", "Supabase", "MongoDB"] },
+      ] },
+      { line: "steps", as: "A corrida: na sua mão", groups: [
+        { group: "Mobile", items: ["Swift", "Flutter", "Dart", "Firebase"] },
+      ] },
+      { line: "finish", as: "Do princípio ao fim", groups: [
+        { group: "Outros", items: ["Cérebro", "Curiosidade"] },
+      ] },
     ],
     strava: "Acompanhe os meus treinos no Strava",
   },
   process: {
-    eyebrow: "Trabalhar comigo",
     title: "Como corre um projeto freelance.",
     lede: "Quatro passos, sempre os mesmos, para saber sempre o que vem a seguir.",
     steps: [
@@ -157,9 +236,10 @@ const pt = {
     ],
   },
   contact: {
-    eyebrow: "Contacto",
     title: "Tem um projeto em mente?",
     lede: "Envie-me uma mensagem aqui, ou escreva-me diretamente por email.",
+    business: "Precisa de um site, de um sistema de reservas ou de uma app? Conte-me como o seu negócio funciona e o que lhe ocupa o tempo.",
+    teams: "Está a contratar engenheiros? Termino o mestrado em setembro de 2027 e, a partir daí, estou disponível para trabalhar no estrangeiro.",
     name: "Nome",
     email: "Email",
     message: "Mensagem",
@@ -170,14 +250,15 @@ const pt = {
     sending: "A enviar…",
     sent: "Mensagem enviada. Respondo em breve.",
     verify: "Conclua primeiro a verificação.",
+    blocked: "A verificação não carregou e o formulário não consegue enviar. Escreva-me para contact@rloucao.dev.",
     failed: "A mensagem não foi enviada. Tente novamente ou envie-me um email.",
     emailLabel: "Email",
     locationLabel: "Onde estou",
     location: "Lisboa, Portugal",
+    timeNow: "{time} neste momento",
     elsewhere: "Noutros sítios",
   },
   footer: {
-    title: "Vamos construir algo.",
     back: "Voltar ao topo",
   },
 };
