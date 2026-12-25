@@ -762,7 +762,7 @@
   }
 
   .device {
-    min-height: clamp(238px, 38vw, 290px);
+    min-height: clamp(256px, 38vw, 290px);
     padding: 11px 8px 14px;
     border-width: 6px;
     border-radius: 28px;
@@ -798,5 +798,17 @@
 
   .sealed svg {
     width: 36px;
+  }
+}
+
+/* The smallest phones, where the messages take one more line. */
+@media (max-width: 359px) {
+  .hop-stage {
+    height: 520px;
+  }
+
+  .buoy-you .device,
+  .buoy-friend .device {
+    min-height: 278px;
   }
 }

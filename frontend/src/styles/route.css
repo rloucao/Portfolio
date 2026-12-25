@@ -24,8 +24,8 @@
 }
 
 .line-water::before {
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24'%3E%3Cpath d='M-13 12q13 -14 26 0t26 0t26 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 24px round no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24'%3E%3Cpath d='M-13 12q13 -14 26 0t26 0t26 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 24px round no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24'%3E%3Cpath d='M-26 12c11 9.33 15 9.33 26 0s15 -9.33 26 0 15 9.33 26 0 15 -9.33 26 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 24px round no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='24'%3E%3Cpath d='M-26 12c11 9.33 15 9.33 26 0s15 -9.33 26 0 15 9.33 26 0 15 -9.33 26 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 0 / 52px 24px round no-repeat;
 }
 
 /* The dot is a full-width runner with the mark at its start, so moving it by
@@ -46,6 +46,48 @@
   border: 3px solid currentColor;
   border-radius: 50%;
   background: var(--dot, #fff);
+}
+
+/* On water it goes up and down with the wave. --along is how far it has come;
+   the wave is a sine that starts, ends and is halfway at the height of the
+   road, so a dot at rest is on the line even where this isn't supported. */
+@property --along {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.5;
+}
+
+.line-water {
+  container-type: inline-size;
+}
+
+@supports (width: calc(1px * round(tan(atan2(1cqw, 1px)), 1))) {
+  .line-water .dot {
+    --riding: ride-waves;
+    --arriving: arrive-on-waves;
+    /* As many 52px waves as the mask's "round" fits in: a length divided by a
+       length, which tan(atan2()) can do in every browser. */
+    --waves: max(1, round(tan(atan2(100cqw, 52px)), 1));
+    transform: translate(
+      calc(var(--along) * 100%),
+      calc(sin(clamp(0, var(--along), 1) * var(--waves) * 1turn) * -7px)
+    );
+  }
+}
+
+@keyframes ride-waves {
+  from {
+    --along: 0;
+  }
+  to {
+    --along: 1;
+  }
+}
+
+@keyframes arrive-on-waves {
+  from {
+    --along: -0.5;
+  }
 }
 
 @keyframes ride {
@@ -75,7 +117,7 @@
   align-self: end;
   padding-bottom: 34px;
   overflow: hidden;
-  overflow: clip;
+  overflow: clip visible;
 }
 
 .course-line {
@@ -85,7 +127,7 @@
 }
 
 .course.is-live .dot {
-  animation: arrive 1.3s 0.15s var(--ease) backwards;
+  animation: var(--arriving, arrive) 1.3s 0.15s var(--ease) backwards;
 }
 
 .course-names {

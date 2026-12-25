@@ -279,7 +279,7 @@
 }
 
 [data-ride="riding"] .stop[aria-pressed="true"] .dot {
-  animation: ride 5s linear var(--ride) forwards;
+  animation: var(--riding, ride) 5s linear var(--ride) forwards;
 }
 
 [data-ride="riding"] .stop:first-child[aria-pressed="true"] .dot {
